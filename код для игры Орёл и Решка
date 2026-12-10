@@ -1,0 +1,26 @@
+import random
+
+my_wins = 0
+comp_wins = 0
+LIMIT = 5
+
+while True:
+    r = random.choice(["орёл", "решка"])
+    
+    user_choice = input("Выберите: орёл или решка: ").lower()
+    
+    print(f"Выпало: {r}") 
+
+    if r == user_choice:
+        my_wins += 1
+        print("Вы победили! Ваш счёт:", my_wins)
+    else: 
+        comp_wins += 1
+        print("Вы проиграли! Счёт противника:", comp_wins)
+        
+    if my_wins == LIMIT:
+        print("\n🎉 Поздравляю! Вы выиграли матч!")
+        break
+    elif comp_wins == LIMIT:
+        print("\n💻 Компьютер выиграл матч! Попробуйте еще раз.")
+        break
